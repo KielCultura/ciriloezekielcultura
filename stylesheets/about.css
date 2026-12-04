@@ -51,7 +51,13 @@
 
 /* Image wrapper with animations */
 .about-image-wrapper {
+    display: grid;
+    gap: 28px;
     perspective: 1000px;
+}
+
+.about-image-card {
+    margin: 0;
 }
 
 .about-image {
@@ -64,6 +70,14 @@
     box-shadow: 0 20px 60px rgba(216, 208, 194, 0.25);
     animation: fadeInImage 1s ease-out;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-image-landscape {
+    aspect-ratio: 4 / 3;
+}
+
+.about-image-portrait {
+    aspect-ratio: 2 / 3;
 }
 
 .about-image img {
@@ -84,6 +98,14 @@
     filter: brightness(1.1);
 }
 
+.about-image-caption {
+    margin-top: 12px;
+    color: var(--bone);
+    font-family: "Louis George Cafe", serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
 /* Text wrapper with animations */
 .about-text-wrapper {
     animation: fadeInText 1s ease-out 0.3s forwards;
@@ -92,7 +114,7 @@
 
 .about-title {
     font-family: "Louis George Cafe", serif;
-    font-size: 56px;
+    font-size: 64px;
     font-weight: bold;
     margin-bottom: 30px;
     position: relative;
@@ -152,7 +174,7 @@
     margin-bottom: 12px;
     color: var(--bone);
     font-family: "ThisAppeal", sans-serif;
-    font-size: 24px;
+    font-size: 30px;
 }
 
 .about-resume-list {
@@ -270,7 +292,11 @@
     }
 
     .about-title {
-        font-size: 40px;
+        font-size: 44px;
+    }
+
+    .about-resume-section h2 {
+        font-size: 26px;
     }
 
     .about-paragraph {

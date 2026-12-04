@@ -25,15 +25,20 @@ ciriloezekielcultura/
 
 ### Homepage (index.html)
 ✅ Animated title and role list with staggered animations
+✅ Role summaries appear on hover or keyboard focus only
 ✅ Smooth fade-in effects
 ✅ Pulsing navigation indicators
-✅ Refined hero card with backdrop blur
+✅ Portrait artwork beside the intro with lift, highlight, and focus states
+✅ Homepage background transitions from color to monochrome while the portrait is hovered or focused
+✅ Shared navigation uses the replacement logo in `assets/images/logo.png`
 ✅ Suggested tagline: "Crafting digital experiences with code, creativity, and passion"
 
 ### About Me Page (about.html)
-✅ White topbar on black background (as requested)
-✅ Placeholder image with 3D hover effects
-✅ Animated paragraph text with hover translations
+✅ Green palette with readable Bone text
+✅ Resume-based development, creative work, and education details
+✅ Skills and languages from the CV
+✅ Current Data Science studies and Creative Committee experience
+✅ Hover effects for resume cards and skill blocks
 ✅ Image hover enlargement and brightness effects
 ✅ Elegant line animation under the title
 
@@ -112,9 +117,9 @@ The contact form currently stores data in console. To send emails:
 - Or use an email API
 
 ## 🎨 Color Scheme
-- **Primary Colors**: Black (#000000), White (#ffffff), Gray (#4e4e4e)
-- **Accent Backgrounds**: Semi-transparent white (rgba(255, 255, 255, 0.05))
-- **Hover Effects**: Brightness and transparency adjustments
+- **Primary Palette**: Hunter (#233126) and Sage (#6a7657), with Bone (#d8d0c2) and Cedar (#8c603e) accents
+- **Bordeaux Accent**: Bordeaux (#4a1a23) is reserved for small details
+- **Usage**: Palette variables are defined in `stylesheets/homepage.css` and reused across all pages; the homepage collage uses `assets/images/mainbg.jpg` and `assets/images/mainbg-bw.png` for its hover state, with `assets/images/portrait-color.jpg`, `assets/images/bandw.png`, and `assets/images/trans.png` layered for the portrait
 
 ## ⚡ Performance Features
 - Smooth 60fps animations using CSS transforms

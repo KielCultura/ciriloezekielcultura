@@ -6,7 +6,7 @@
     <title>Homepage</title>
     <link rel="stylesheet" href="stylesheets/homepage.css">
 </head>
-<body>
+<body class="home-body">
     <!-- Top Navigation Bar -->
     <header class="topbar">
         <div class="logo">
@@ -23,16 +23,32 @@
     </header>
 
     <!-- Background Section -->
-    <section class="hero">
+    <main class="hero">
+        <figure class="hero-portrait" tabindex="0" aria-label="Portrait of Ezekiel">
+            <div class="portrait-scene">
+                <img class="portrait-background" src="assets/images/portrait-color.jpg" alt="">
+                <img class="portrait-monochrome" src="assets/images/bandw.png" alt="">
+                <img class="portrait-subject" src="assets/images/trans.png" alt="Ezekiel seated in a green jacket">
+            </div>
+        </figure>
         <div class="hero-content">
             <h1 class="title-fade">Hi there! I'm Ezekiel</h1>
             <ul class="roles">
-                <li class="role-item">Web Developer</li>
-                <li class="role-item">Aspiring Producer</li>
-                <li class="role-item">Video Editor</li>
+                <li class="role-item">
+                    <span class="role-trigger" tabindex="0" aria-describedby="developer-summary">Developer</span>
+                    <p class="role-summary" id="developer-summary" role="tooltip">Builds frontend projects with HTML, CSS, and JavaScript, with experience in Python, Java, and Lua. Projects include BagRovr, PasaU, and Insight, plus a 3rd-place finish in the DICT Startup Challenge.</p>
+                </li>
+                <li class="role-item">
+                    <span class="role-trigger" tabindex="0" aria-describedby="producer-summary">Aspiring Producer</span>
+                    <p class="role-summary" id="producer-summary" role="tooltip">Creates music as Harison with DAWs, Vocaloid, and vocal synthesis. Work includes the original Filipino Vocaloid song Pusong Sumasalisi, music for a Noli Me Tangere adaptation, and promotional music for Digital Arts strand artists.</p>
+                </li>
+                <li class="role-item">
+                    <span class="role-trigger" tabindex="0" aria-describedby="video-editor-summary">Video Editor</span>
+                    <p class="role-summary" id="video-editor-summary" role="tooltip">Edits video with Wondershare Filmora and is learning AviUtl, alongside experience in graphic design and photography with Shutter Craft Collective.</p>
+                </li>
             </ul>
             <p class="subtitle-fade">Crafting digital experiences with code, creativity, and passion</p>
         </div>
-    </section>
+    </main>
 </body>
 </html>

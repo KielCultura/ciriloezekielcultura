@@ -1,16 +1,15 @@
 /* About page specific body styling */
 .about-body {
-    background: black;
-    background-image: none;
-    color: white;
+    background: linear-gradient(135deg, var(--hunter) 0%, var(--sage) 100%);
+    color: var(--bone);
     min-height: 100vh;
     animation: pageLoad 0.6s ease-out;
 }
 
 /* Topbar styling for about page */
 .about-topbar {
-    background: #1a1a1a;
-    border-bottom: 2px solid #333333;
+    background: var(--hunter);
+    border-bottom: 2px solid var(--sage);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
     z-index: 1000;
 }
@@ -20,17 +19,17 @@
 }
 
 .about-topbar nav ul li a {
-    color: white;
+    color: var(--bone);
     font-size: 32px;
 }
 
 .about-topbar nav ul li a:hover {
-    color: #bbbbbb;
+    color: var(--bone);
 }
 
 .about-topbar nav ul li a.active {
-    border-bottom: 2px solid #ffffff;
-    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid var(--bone);
+    border-top: 2px solid var(--bone);
 }
 
 /* About Section */
@@ -47,7 +46,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 60px;
     max-width: 1200px;
-    align-items: center;
+    align-items: start;
 }
 
 /* Image wrapper with animations */
@@ -61,8 +60,8 @@
     aspect-ratio: 1;
     border-radius: 20px;
     overflow: hidden;
-    background: linear-gradient(135deg, #1e1e1e 0%, #333333 100%);
-    box-shadow: 0 20px 60px rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, var(--hunter) 0%, var(--sage) 100%);
+    box-shadow: 0 20px 60px rgba(216, 208, 194, 0.25);
     animation: fadeInImage 1s ease-out;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -77,7 +76,7 @@
 
 .about-image:hover {
     transform: translateY(-10px) rotateX(5deg);
-    box-shadow: 0 30px 80px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 30px 80px rgba(216, 208, 194, 0.38);
 }
 
 .about-image:hover img {
@@ -107,7 +106,7 @@
     left: 0;
     width: 100px;
     height: 4px;
-    background: linear-gradient(90deg, #ffffff 0%, transparent 100%);
+    background: linear-gradient(90deg, var(--bone) 0%, transparent 100%);
     animation: expandWidth 0.8s ease-out 0.8s forwards;
     transform-origin: left;
     transform: scaleX(0);
@@ -118,13 +117,86 @@
     font-size: 18px;
     line-height: 1.8;
     margin-bottom: 20px;
-    color: #e0e0e0;
+    color: var(--bone);
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .about-paragraph:hover {
-    color: #ffffff;
+    color: var(--bone);
     transform: translateX(10px);
+}
+
+.about-resume {
+    display: grid;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.about-resume-section {
+    padding: 20px;
+    border: 1px solid rgba(216, 208, 194, 0.2);
+    border-left: 4px solid var(--sage);
+    border-radius: 12px;
+    background: rgba(35, 49, 38, 0.28);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-resume-section:hover {
+    transform: translateY(-4px);
+    border-color: rgba(216, 208, 194, 0.4);
+    background: rgba(35, 49, 38, 0.42);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.about-resume-section h2 {
+    margin-bottom: 12px;
+    color: var(--bone);
+    font-family: "ThisAppeal", sans-serif;
+    font-size: 24px;
+}
+
+.about-resume-list {
+    padding-left: 20px;
+    color: var(--bone);
+    font-family: "Louis George Cafe", serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.about-resume-list li + li {
+    margin-top: 8px;
+}
+
+.about-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.about-skills li {
+    padding: 6px 11px;
+    border: 1px solid rgba(216, 208, 194, 0.25);
+    border-radius: 16px;
+    background: rgba(106, 118, 87, 0.35);
+    color: var(--bone);
+    font-family: "Louis George Cafe", serif;
+    font-size: 14px;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-skills li:hover {
+    transform: translateY(-3px);
+    border-color: var(--bone);
+    background: rgba(106, 118, 87, 0.7);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.about-languages {
+    margin-top: 18px;
+    color: var(--bone);
+    font-family: "Louis George Cafe", serif;
+    font-size: 16px;
 }
 
 /* Animations */

@@ -13,6 +13,13 @@
     font-style: normal;
 }
 
+:root {
+    --bordeaux: #4a1a23;
+    --hunter: #233126;
+    --sage: #6a7657;
+    --bone: #d8d0c2;
+    --cedar: #8c603e;
+}
 
 /* Reset some default styles */
 * {
@@ -23,11 +30,44 @@
 
 /* Body with background image */
 body {
-    background: url("../assets/images/mainbg.png") no-repeat center center fixed;
-    background-size: cover;
-    color: white;
-    height: 100vh;
+    color: var(--bone);
+    min-height: 100vh;
     animation: pageLoad 0.6s ease-out;
+}
+
+.home-body {
+    background: #000000;
+    isolation: isolate;
+}
+
+.home-body::before,
+.home-body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: opacity 0.6s ease;
+}
+
+.home-body::before {
+    background-image:
+        linear-gradient(rgba(35, 49, 38, 0.18), rgba(35, 49, 38, 0.34)),
+        url("../assets/images/mainbg.jpg");
+}
+
+.home-body::after {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.24)),
+        url("../assets/images/mainbg-bw.png");
+    opacity: 0;
+}
+
+.home-body:has(.hero-portrait:hover, .hero-portrait:focus-visible)::after {
+    opacity: 1;
 }
 
 /* Top navigation bar */
@@ -35,7 +75,7 @@ body {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    background: #000000;
+    background: var(--hunter);
     padding: 10px 20px;
     position: fixed;
     width: 100%;
@@ -46,6 +86,8 @@ body {
 /* Logo styling */
 .logo img {
     height: 50px;
+    width: auto;
+    display: block;
 }
 
 .logo {
@@ -62,7 +104,7 @@ nav ul {
 nav ul li a {
     font-family: "ThisAppeal", sans-serif;
     text-decoration: none;
-    color: white;
+    color: var(--bone);
     font-size: 32px;
     position: relative;
     transition: color 0.3s ease;
@@ -76,12 +118,12 @@ nav ul li a::after {
     height: 2px;
     bottom: -5px;
     left: 0;
-    background-color: #ffffff;
+    background-color: var(--bone);
     transition: width 0.3s ease;
 }
 
 nav ul li a:hover {
-    color: #4e4e4e;
+    color: var(--bone);
 }
 
 nav ul li a:hover::after {
@@ -89,36 +131,141 @@ nav ul li a:hover::after {
 }
 
 nav ul li a.active {
-    border-bottom: 2px solid #ffffff;
-    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid var(--bone);
+    border-top: 2px solid var(--bone);
     animation: pulse 2s infinite;
+}
+
+.social-links h3 {
+    font-family: "ThisAppeal", sans-serif;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(216, 208, 194, 0.12);
+    border: 2px solid var(--sage);
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--bone);
+    font-family: "ThisAppeal", sans-serif;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover,
+.social-icon:focus-visible {
+    background: var(--sage);
+    border-color: var(--bone);
+    transform: translateY(-5px) rotateZ(10deg);
 }
 
 /* Hero section */
 .hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: left;
-    position: absolute;
-    top: 50%;
-    right: 100px;
-    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    width: min(1240px, calc(100% - 64px));
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 100px 0 36px;
+    position: relative;
     z-index: 10;
 }
 
+.hero-portrait {
+    width: min(100%, 493px);
+    aspect-ratio: 493 / 657;
+    justify-self: center;
+    perspective: 1000px;
+    cursor: pointer;
+    animation: fadeInLeft 1s ease-out;
+}
+
+.portrait-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(216, 208, 194, 0.3);
+    border-radius: 18px;
+    background: var(--hunter);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.portrait-scene img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.portrait-subject {
+    z-index: 1;
+}
+
+.portrait-monochrome {
+    z-index: 0;
+    opacity: 0;
+}
+
+.hero-portrait:hover .portrait-scene,
+.hero-portrait:focus-visible .portrait-scene {
+    transform: translateY(-10px) rotateY(3deg);
+    border-color: var(--bone);
+    box-shadow: 0 30px 80px rgba(216, 208, 194, 0.38);
+}
+
+.hero-portrait:hover .portrait-subject,
+.hero-portrait:focus-visible .portrait-subject {
+    transform: scale(1.04);
+    filter: brightness(1.14) drop-shadow(0 8px 20px rgba(216, 208, 194, 0.36));
+}
+
+.hero-portrait:hover .portrait-background,
+.hero-portrait:focus-visible .portrait-background {
+    opacity: 0;
+}
+
+.hero-portrait:hover .portrait-monochrome,
+.hero-portrait:focus-visible .portrait-monochrome {
+    opacity: 1;
+}
+
+.hero-portrait:focus-visible {
+    outline: 3px solid var(--bone);
+    outline-offset: 6px;
+    border-radius: 20px;
+}
+
 .hero-content {
-    background: rgba(255, 255, 255, 0.95);
+    width: 100%;
+    background: rgba(216, 208, 194, 0.96);
     backdrop-filter: blur(10px);
     border-radius: 15px;
     padding: 40px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 32px rgba(35, 49, 38, 0.42);
     animation: slideInRight 1s ease-out;
 }
 
 .title-fade {
-    color: black;
+    color: var(--hunter);
     font-size: 60px;
     font-weight: bold;
     font-family: "Louis George Cafe", serif;
@@ -128,13 +275,14 @@ nav ul li a.active {
 
 .roles {
     list-style: none;
-    color: black;
+    color: var(--hunter);
     font-size: 28px;
     font-family: "ThisAppeal", sans-serif;
     margin-bottom: 20px;
 }
 
 .role-item {
+    position: relative;
     padding: 8px 0;
     animation: fadeInLeft 1s ease-out backwards;
 }
@@ -143,15 +291,52 @@ nav ul li a.active {
 .role-item:nth-child(2) { animation-delay: 0.6s; }
 .role-item:nth-child(3) { animation-delay: 0.9s; }
 
+.role-trigger {
+    display: inline;
+    color: inherit;
+    cursor: help;
+    text-decoration: underline dotted rgba(35, 49, 38, 0.45);
+    text-underline-offset: 5px;
+}
+
+.role-summary {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: min(360px, calc(100vw - 56px));
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid rgba(216, 208, 194, 0.3);
+    border-radius: 12px;
+    background: var(--hunter);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    color: var(--bone);
+    font-family: "Louis George Cafe", serif;
+    font-size: 15px;
+    line-height: 1.55;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.role-item:hover > .role-summary,
+.role-trigger:focus-visible + .role-summary {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
 .role-item::before {
     content: "▸ ";
-    color: #4e4e4e;
+    color: var(--bordeaux);
     margin-right: 10px;
     animation: pulse 2s infinite;
 }
 
 .subtitle-fade {
-    color: #4e4e4e;
+    color: var(--hunter);
     font-size: 16px;
     font-family: "Louis George Cafe", serif;
     font-style: italic;
@@ -213,5 +398,78 @@ nav ul li a.active {
     }
     to {
         opacity: 1;
+    }
+}
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        width: min(100% - 40px, 560px);
+        padding: 100px 0 40px;
+    }
+
+    .hero-portrait {
+        width: min(76vw, 360px);
+    }
+
+    .hero-content {
+        padding: 30px;
+    }
+
+    .title-fade {
+        font-size: clamp(36px, 8vw, 52px);
+    }
+}
+
+@media (max-width: 520px) {
+    .topbar {
+        padding: 8px 10px;
+    }
+
+    .logo {
+        margin-right: 12px;
+    }
+
+    .logo img {
+        height: 36px;
+    }
+
+    nav {
+        min-width: 0;
+    }
+
+    nav ul {
+        gap: clamp(8px, 2.4vw, 14px);
+    }
+
+    nav ul li a {
+        font-size: clamp(13px, 3.8vw, 17px);
+    }
+
+    .hero {
+        width: calc(100% - 32px);
+        padding-top: 84px;
+    }
+
+    .hero-content {
+        padding: 24px;
+    }
+
+    .roles {
+        font-size: 23px;
+    }
+
+    .role-summary {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-body::before,
+    .home-body::after,
+    .portrait-scene,
+    .portrait-scene img {
+        transition-duration: 0.01ms;
     }
 }
